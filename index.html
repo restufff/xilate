@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Rumah kecil kita</title>
+<meta name="claude:search" content="A cozy pixel art birthday game in Indonesian about fixing and arranging a small house. The player takes on seven chores with different puzzles: wiring a lamp, packing a fridge, connecting pipes, washing dishes, piecing a photo together, washing an air conditioner and a colour by number castle painting. Furniture can be dragged anywhere, then come candles, a letter and gifts. A casual repair and decorating game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2b1a24;--rose:#c93a60;--grass:#5a9a4c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--grass);color:var(--ink);font:600 17px/1.45 Nunito,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+h1,h2,button,.num{font-family:"Pixelify Sans",ui-monospace,monospace}
+h1,h2,p{margin:0}h1,h2{line-height:1.05;text-wrap:balance}
+button{font-size:19px;font-weight:500;line-height:1.15;color:var(--ink);background:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);min-height:46px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(4px);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.go{background:var(--rose);color:#fff;font-weight:700}
+#app{height:100%;display:flex;flex-direction:column}
+#stage{flex:1;min-height:0;position:relative;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud{position:absolute;top:12px;left:14px;right:14px;display:flex;gap:10px;justify-content:space-between;pointer-events:none}
+#hud>*{pointer-events:auto;white-space:nowrap;flex:none}
+#hud .num{background:#fff;border:3px solid var(--ink);padding:8px 14px;font-size:20px}
+#hud div{display:flex;gap:10px;margin-left:auto}
+@media(max-width:560px){#hud .num,#hud button{font-size:17px;padding:6px 10px}#hud .num{display:grid;place-items:center}}
+#bar{background:#fff;border-top:4px solid var(--ink);padding:12px max(14px,calc(50vw - 480px)) max(16px,env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center;min-height:104px}
+#bar canvas{width:54px;height:60px;flex:none;image-rendering:pixelated}
+#bar p{flex:1}#bar h1{font-size:clamp(32px,5vw,46px);margin-bottom:6px}#bar small{display:block;font-size:14px;margin-top:4px}
+#bar.big{padding-block:20px 24px}
+@media(max-width:560px){#bar:has(.go):not(.big){flex-wrap:wrap}#bar:not(.big) .go{width:100%}#bar p{flex:1 1 60%}#bar.big{flex-wrap:wrap}#bar.big canvas{display:none}#bar.big>div,#bar.big button{width:100%}#bar.big>div{flex:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#act{position:fixed;inset:0;background:#4f8f98;overflow:auto;outline:0}
+#act>div{min-height:100%;width:min(520px,100%);margin:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;gap:10px;align-items:center}.top h2{flex:1;font-size:28px;color:#fff}
+.talk{background:#fff;border:3px solid var(--ink);padding:10px 14px;min-height:74px;display:grid;align-items:center}
+.board{display:block;margin:auto;max-width:100%;max-height:calc(100dvh - 190px);touch-action:none;border:3px solid var(--ink);background:#f6e7cf}
+.memo{background:#fff;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink);padding:22px;margin:auto 0;display:grid;gap:14px}
+.memo h2{font-size:32px}.memo canvas,.memo img{width:min(100%,270px);aspect-ratio:5/4;object-fit:cover;justify-self:center;border:10px solid #a8734c;outline:3px solid var(--ink)}
+.memo canvas.sp{border:0;outline:0;max-width:100%;border-radius:0;object-fit:contain;image-rendering:pixelated;height:150px;width:auto;aspect-ratio:auto}
+.knob{display:grid;gap:4px;color:#fff;font-weight:800}.knob input{width:100%;height:44px;accent-color:var(--rose);touch-action:pan-y}
+.pal{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.pal button{background:var(--c);padding:0;min-height:52px;font:800 21px Nunito,sans-serif}
+.pal [aria-pressed=true]{outline:4px solid #fff;outline-offset:-1px}
+#end{position:fixed;inset:0;overflow:auto;background:#fbd3d6;outline:0}
+#end section{padding:clamp(34px,6vw,64px) max(20px,calc(50vw - 480px))}
+#end h1{font-size:clamp(38px,7vw,60px);margin-bottom:20px}#end h2{font-size:clamp(28px,4vw,38px);margin-bottom:16px}
+#end p{max-width:62ch;margin-bottom:14px;font-size:18px}
+.home{background:#8ccbdc}.home canvas{display:block;max-width:100%;max-height:78vh;margin:0 auto;border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink)}
+.home p{margin-top:24px}
+.gift{background:var(--rose);color:#fff}.gift ul{list-style:none;padding:0;margin:0 0 26px}.gift li{font:500 clamp(21px,3vw,28px)/1.2 "Pixelify Sans",monospace;border-top:3px solid #ffffff55;padding:14px 0}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="app"><main id="stage"><canvas id="cv" role="img" aria-label="Rumah pixel dua ruangan. Barang bisa digeser."></canvas>
+<div id="hud"><span class="num" id="cnt" hidden></span><div><button id="wall" hidden>Ganti dinding</button><button id="mute" aria-pressed="false">Suara</button></div></div><nav class="sr" id="jobs" aria-label="Barang yang bisa diperbaiki"></nav></main>
+<footer id="bar" role="status"></footer></div>
+<div id="act" role="dialog" aria-modal="true" tabindex="-1" hidden></div><div id="end" tabindex="-1" hidden></div>
+<script src="isi.js"></script><script src="game.js"></script>
+</body></html>
